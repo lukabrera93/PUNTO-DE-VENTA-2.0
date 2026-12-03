@@ -1,0 +1,82 @@
+POS HIERROS - Version 10 (con usuarios y roles)
+==============================
+
+REQUISITO
+Python 3.10 o superior para Windows (python.org). Al instalarlo, marca la
+casilla "Add Python to PATH".
+
+INSTALACION (una sola vez; al actualizar a la version 9 ejecuta instalar.bat otra vez para leer archivos Excel)
+1. Descomprimi esta carpeta, por ejemplo en C:\pos-hierros
+2. Hace doble clic en instalar.bat y espera a que diga "Listo".
+
+USO DIARIO
+1. Doble clic en iniciar.bat (se abre el navegador en http://127.0.0.1:5000).
+2. La primera vez te pide crear el usuario administrador (clave de 6 o mas caracteres).
+3. Para cerrar el sistema, cerra la ventana negra de iniciar.bat.
+Podes crear un acceso directo de iniciar.bat en el escritorio.
+
+DONDE SE GUARDAN LOS DATOS
+- data\pos.db         : la base de datos (productos, compras, ventas, stock).
+- respaldos\          : copia automatica una vez por dia al iniciar (se guardan los ultimos 30).
+Copia la carpeta "respaldos" a un pendrive de vez en cuando, o descarga un respaldo desde la pestana Respaldo.
+
+QUE INCLUYE ESTA VERSION
+- Inicio de sesion con usuario y clave.
+- Productos con costo, % de ganancia sobre el costo, precio redondeado a 100 Gs. y stock.
+- Compras con proveedor, factura, lugar de compra y varias lineas.
+  El costo vigente solo sube con las compras; se baja a mano con el boton "Corregir".
+- Ventas al contado (efectivo, transferencia o mixto) con ticket, que bloquean si no hay stock.
+- Presupuestos sin descuento de stock (se pueden hacer con stock cero), con validez en dias,
+  ticket imprimible y estados: pendiente, vencido, rechazado, vendido.
+  "Pasar a venta" carga el presupuesto en la pestana Venta con los precios actuales y avisa si cambiaron
+  o si falta stock. Al cobrar, el presupuesto queda como vendido.
+- Reportes por rango de fechas (Hoy / Este mes): ventas, tickets, promedio, efectivo y transferencia,
+  ganancia (sobre el costo y margen sobre ventas), ventas por dia, productos mas vendidos
+  (por cantidad, monto o ganancia), stock bajo y productos sin ventas en 30 dias.
+- Caja: se abre con el efectivo inicial y es obligatorio abrirla para poder vender.
+  Registra ventas (efectivo y transferencia por separado), compras pagadas con efectivo de caja,
+  gastos, retiros e ingresos varios. Al cerrar compara el efectivo esperado con el contado
+  y guarda la diferencia en el historial de cajas cerradas.
+- Historial de ventas por fecha: reimprimir el ticket (marcado COPIA) y anular ventas con motivo
+  obligatorio. Al anular: vuelve el stock, se registra la devolucion en la caja abierta
+  (hace falta tener la caja abierta y efectivo suficiente) y queda en la auditoria.
+  Las ventas anuladas no cuentan en los reportes.
+- Usuarios y roles (pestana Usuarios, solo administrador): crear usuarios, cambiar rol o clave,
+  desactivar y activar. Siempre tiene que quedar al menos un administrador activo.
+    Administrador: todo.
+    Cajero / Vendedor: vende, cobra, hace presupuestos, maneja clientes y caja;
+      no ve costos ni porcentajes ni ganancia, ni reportes, compras o respaldos.
+    Deposito: registra compras, ajusta el stock y ve proveedores y costos; no vende ni toca la caja.
+  Cada usuario puede cambiar su propia clave en "Mi cuenta". Las altas y cambios de usuarios
+  quedan en la auditoria. Los permisos se controlan en el servidor, no solo en las pantallas.
+- Importacion de productos desde Excel (.xlsx) o CSV (pestana Productos): se descarga la plantilla,
+  se completa y se sube. Primero se revisa (productos listos, ya existentes y filas con errores)
+  y recien despues se importa. Si hay errores no se importa nada. Los productos que ya existen
+  (mismo nombre y medida) se omiten. Columnas: nombre, medida, costo, porcentaje, stock, stock_minimo
+  (solo nombre y costo son obligatorias; el porcentaje se escribe como numero, 30 para 30 %).
+- Impresion en Inventario: "Lista de stock" (stock, minimo y precio de venta, sin costos) y
+  "Hoja de conteo" con columnas en blanco para anotar lo contado a mano.
+- Inventario: resumen (productos, unidades, valor a costo y a precio de venta, stock bajo y sin stock),
+  lista filtrable, ajuste de stock con motivo obligatorio (rotura, error de carga, etc.),
+  conteo fisico (se anota lo contado y se ajustan solo las diferencias), edicion del stock
+  minimo y movimientos de cada producto (compras, ventas, anulaciones y ajustes).
+  El stock nunca queda negativo, y cada ajuste queda en la auditoria.
+- Clientes: ficha (nombre, RUC o CI, telefono, direccion, notas) con total comprado e historial de
+  ventas. En la pestana Venta se puede elegir el cliente (opcional) y sale en el ticket; en
+  Presupuestos se puede escribir o elegir de la lista.
+- Proveedores: ficha (RUC, telefono, ciudad, contacto, notas) con total comprado e historial de
+  compras. En Compras el proveedor se elige de la lista o se escribe uno nuevo, que se crea solo.
+  "Quitar" saca de la lista pero conserva el historial.
+- Pestana Respaldo: crea y descarga un respaldo completo (archivo .db), lista los respaldos guardados
+  (automaticos, manuales y de seguridad) y permite restaurar desde la lista o desde un archivo.
+  Antes de restaurar se guarda una copia de seguridad de los datos actuales, y despues hay que
+  iniciar sesion de nuevo. Los respaldos hechos con versiones anteriores tambien se pueden cargar.
+- Historial de costos y precios, y movimientos de stock (en la base de datos).
+
+PENDIENTE PARA LAS PROXIMAS VERSIONES
+Impresion directa en la impresora termica, facturacion electronica y uso desde otras computadoras.
+
+ACTUALIZAR DESDE UNA VERSION ANTERIOR
+Cerra iniciar.bat, descomprimi esta carpeta SOBRE la anterior aceptando reemplazar archivos.
+No hace falta volver a ejecutar instalar.bat. Tus datos (carpeta data) no se tocan y la base
+se actualiza sola al iniciar.
